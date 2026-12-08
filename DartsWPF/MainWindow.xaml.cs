@@ -81,7 +81,34 @@ namespace DartsWPF
             client.PostAsJsonAsync(url, player);
             load();
         }
+        private async void torles(object sender, RoutedEventArgs e)
+        {
+            if (dgrid.SelectedItem is not Darts selected)
+            {
+                MessageBox.Show("Válassz ki egy játékost a törléshez!");
+                return;
+            }
 
-        
+            var valasz = MessageBox.Show(
+                $"Biztosan törölni szeretnéd:?",
+                "Törlés megerősítése",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question);
+            if (valasz != MessageBoxResult.Yes)
+                return;
+
+            try
+            {
+                HttpResponseMessage response = await client.DeleteAsync($"{url}/{selected.id}");
+                response.EnsureSuccessStatusCode();
+                kep.Source = null;
+                load();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }
+
     }
 }

@@ -19,6 +19,7 @@
             <Button x:Name="btnMent" Content="Mentés" Margin="5"/>
             <Button x:Name="btnBetolt" Content="Betöltés" Click="betoltes" Margin="5"/>
             <Button Content="Saját magam hozzáadása" Margin="5" Click="hozzaadas_sajatmagam"/>
+            <Button x:Name="btnTorol" Content="Törlés" Click="torles" Margin="5"/>
         </StackPanel>
         <DataGrid x:Name="dgrid" Grid.Column="1" Margin="10" SelectionChanged="valtoz"/>
     </Grid>
