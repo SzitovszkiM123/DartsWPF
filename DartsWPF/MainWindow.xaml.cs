@@ -72,7 +72,12 @@ namespace DartsWPF
 
         private void valtoz(object sender, SelectionChangedEventArgs e)
         {
-            kep.Source = new BitmapImage(new Uri(darts[dgrid.SelectedIndex].image_url));
+            Darts d = (Darts)dgrid.SelectedItem;
+            if (d == null) return;
+
+            kep.Source = new BitmapImage(new Uri(d.image_url));
+            nev.Content = d.name;
+            vbgyoz.Text = d.world_ch_won.ToString();
         }
 
         private void hozzaadas_sajatmagam(object sender, RoutedEventArgs e)
@@ -109,6 +114,12 @@ namespace DartsWPF
                 MessageBox.Show(ex.Message);
             }
         }
-
+        private async void mentes(object sender, RoutedEventArgs e)
+        {
+            Darts d = (Darts)dgrid.SelectedItem;
+            d.world_ch_won = int.Parse(vbgyoz.Text);
+            await client.PutAsJsonAsync($"{url}/{d.id}", d);
+            load();
+        }
     }
 }

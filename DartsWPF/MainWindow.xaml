@@ -16,7 +16,7 @@
             <Label x:Name="nev" Margin="5"/>
             <Label Content="Vilagbajnoki győzelmek: " Margin="5"/>
             <TextBox x:Name="vbgyoz" Margin="5"/>
-            <Button x:Name="btnMent" Content="Mentés" Margin="5"/>
+            <Button x:Name="btnMent" Content="Mentés" Click="mentes" Margin="5"/>
             <Button x:Name="btnBetolt" Content="Betöltés" Click="betoltes" Margin="5"/>
             <Button Content="Saját magam hozzáadása" Margin="5" Click="hozzaadas_sajatmagam"/>
             <Button x:Name="btnTorol" Content="Törlés" Click="torles" Margin="5"/>
